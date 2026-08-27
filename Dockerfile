@@ -14,6 +14,7 @@ RUN mkdir -p /out && CGO_ENABLED=0 GOOS="$TARGETOS" GOARCH="$TARGETARCH" go buil
 FROM golang:1.25.6 AS benzhi-runtime
 LABEL io.benzhi.delivery-template="backend-v2"
 ENV GOTOOLCHAIN=local
+ENV BENZHI_CONTAINER_MODE=1
 WORKDIR /app
 COPY --from=benzhi-build /go/pkg/mod /go/pkg/mod
 COPY --from=benzhi-build /src /app
